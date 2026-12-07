@@ -1,0 +1,384 @@
+{
+ "business": {
+  "name": "CEYLON VOLT DISTRIBUTOR",
+  "category": "Distribution Agency",
+  "address": "96/A, Janaraja Rd, Waharaja Watte, Matara, Sri Lanka",
+  "city": "Matara",
+  "country": "Sri Lanka",
+  "phone": "0718182732 / 0715958068",
+  "whatsapp": "",
+  "email": "ceylonvoltdistributor@gmail.com",
+  "logo": "",
+  "currencySymbol": "Rs"
+ },
+ "categories": [
+  {
+   "id": "C0",
+   "name": "Wires ( PP )",
+   "description": ""
+  },
+  {
+   "id": "C1",
+   "name": "Wires ( FS )",
+   "description": ""
+  },
+  {
+   "id": "C2",
+   "name": "Other Wires",
+   "description": ""
+  },
+  {
+   "id": "C3",
+   "name": "Auto Cables",
+   "description": ""
+  },
+  {
+   "id": "C4",
+   "name": "Bulbs",
+   "description": ""
+  },
+  {
+   "id": "C5",
+   "name": "Panel Lights",
+   "description": ""
+  },
+  {
+   "id": "C6",
+   "name": "Trading Items",
+   "description": ""
+  }
+ ],
+ "products": [
+  {
+   "id": "P000",
+   "sku": "1B116113PNC",
+   "name": "1/1.13 BRN POWER PLUS 50m",
+   "categoryId": "C0",
+   "category": "Wires ( PP )",
+   "price": 3609.71,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P001",
+   "sku": "1B116113PLC",
+   "name": "1/1.13 BLU POWER PLUS 50m",
+   "categoryId": "C0",
+   "category": "Wires ( PP )",
+   "price": 3609.71,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P002",
+   "sku": "1B116113PNE",
+   "name": "1/1.13 BRN POWER PLUS 100m",
+   "categoryId": "C0",
+   "category": "Wires ( PP )",
+   "price": 7219.42,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P003",
+   "sku": "1B119053PNE",
+   "name": "7/0.53 BRN POWER PLUS (100m)",
+   "categoryId": "C0",
+   "category": "Wires ( PP )",
+   "price": 13776,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P004",
+   "sku": "1J219053PAE",
+   "name": "7/0.53 Ft Power Plus Gh 100m",
+   "categoryId": "C0",
+   "category": "Wires ( PP )",
+   "price": 27176,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P005",
+   "sku": "1E122067PME",
+   "name": "7/0.67 Earth POWER PLUS 100m",
+   "categoryId": "C0",
+   "category": "Wires ( PP )",
+   "price": 18504,
+   "stock": "out",
+   "imageUrl": ""
+  },
+  {
+   "id": "P006",
+   "sku": "1B116113HNE",
+   "name": "1/1.13 mm C/P/P (1.0 mm\u00b2) BRN FR (FS) 100m",
+   "categoryId": "C1",
+   "category": "Wires ( FS )",
+   "price": 7932.57,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P007",
+   "sku": "1B116113HLC",
+   "name": "1/1.13 mm C/P/P (1.0 mm\u00b2) BLU (50m) FS",
+   "categoryId": "C1",
+   "category": "Wires ( FS )",
+   "price": 3966.28,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P008",
+   "sku": "1104EGE",
+   "name": "7/0.67 Earth (FS) 100m",
+   "categoryId": "C1",
+   "category": "Wires ( FS )",
+   "price": 21175.8,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P009",
+   "sku": "1J219053HAE",
+   "name": "7/0.53 mm C/P/P FT (2x1.5 mm\u00b2)",
+   "categoryId": "C1",
+   "category": "Wires ( FS )",
+   "price": 31102.5,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P010",
+   "sku": "202-100",
+   "name": "16/0.20 Twisted Twin 100m",
+   "categoryId": "C2",
+   "category": "Other Wires",
+   "price": 9961.5,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P011",
+   "sku": "1U212020BE",
+   "name": "16/0.20 Parallel Twin BLK 100m",
+   "categoryId": "C2",
+   "category": "Other Wires",
+   "price": 11605.8,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P012",
+   "sku": "1D110051ZE",
+   "name": "1/0.50 3C2V 100m",
+   "categoryId": "C2",
+   "category": "Other Wires",
+   "price": 24272,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P013",
+   "sku": "217-100",
+   "name": "32/0.20 3-C (1.0mm\u00b2) Blk Sht 100m",
+   "categoryId": "C2",
+   "category": "Other Wires",
+   "price": 36218,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P014",
+   "sku": "1A116020RN",
+   "name": "32/0.20 A/C Red 30m",
+   "categoryId": "C3",
+   "category": "Auto Cables",
+   "price": 3936,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P015",
+   "sku": "1A116020WN",
+   "name": "32/0.20 A/C WHT 30m",
+   "categoryId": "C3",
+   "category": "Auto Cables",
+   "price": 3936,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P016",
+   "sku": "300-BE",
+   "name": "9/0.30 A/C BLU 30m",
+   "categoryId": "C3",
+   "category": "Auto Cables",
+   "price": 2706,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P017",
+   "sku": "1A113030O0",
+   "name": "9/0.30 A/C Ong 100m (Bob)",
+   "categoryId": "C3",
+   "category": "Auto Cables",
+   "price": 9020,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P018",
+   "sku": "1U109020BE",
+   "name": "7/0.20 I/O BLK 100M",
+   "categoryId": "C3",
+   "category": "Auto Cables",
+   "price": 2700,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P019",
+   "sku": "LED2050SHWDL",
+   "name": "Kelani LED2 50W HW DL E27",
+   "categoryId": "C4",
+   "category": "Bulbs",
+   "price": 2625,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P020",
+   "sku": "LED2018SLWDL",
+   "name": "Kelani LED2 18W LW DL E27",
+   "categoryId": "C4",
+   "category": "Bulbs",
+   "price": 625.01,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P021",
+   "sku": "LED2015SLWDL",
+   "name": "Kelani LED2 15W LW DL E27",
+   "categoryId": "C4",
+   "category": "Bulbs",
+   "price": 525.01,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P022",
+   "sku": "LED009PLWDL",
+   "name": "Kelani LED 9W LW DL B22",
+   "categoryId": "C4",
+   "category": "Bulbs",
+   "price": 340,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P023",
+   "sku": "BIN100PZZZ",
+   "name": "100 W GLS B22",
+   "categoryId": "C4",
+   "category": "Bulbs",
+   "price": 128.25,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P024",
+   "sku": "LED012PR1WW",
+   "name": "LED Surface Panel Round Warm White 12W",
+   "categoryId": "C5",
+   "category": "Panel Lights",
+   "price": 1040,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P025",
+   "sku": "LED3012PS1DL",
+   "name": "LED 3 Surface Panel Square Day Light 12W",
+   "categoryId": "C5",
+   "category": "Panel Lights",
+   "price": 1370,
+   "stock": "low",
+   "imageUrl": ""
+  },
+  {
+   "id": "P026",
+   "sku": "LED3024PS2DL",
+   "name": "LED 3 Sunk Panel Square Day Light 24W",
+   "categoryId": "C5",
+   "category": "Panel Lights",
+   "price": 2125,
+   "stock": "out",
+   "imageUrl": ""
+  },
+  {
+   "id": "P027",
+   "sku": "25FANBSZWZ",
+   "name": "Kelani Fan (B) Wht Str",
+   "categoryId": "C6",
+   "category": "Trading Items",
+   "price": 12500,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P028",
+   "sku": "2CC1212A5Z",
+   "name": "12x1200 CBS Rod With Brass Clamp",
+   "categoryId": "C6",
+   "category": "Trading Items",
+   "price": 1530,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P029",
+   "sku": "ME352510_1R12",
+   "name": "Enclosure 12W 1R 350x250x100",
+   "categoryId": "C6",
+   "category": "Trading Items",
+   "price": 6824.99,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P030",
+   "sku": "TAPE190BA",
+   "name": "Tape 1.9x9.14x0.125 BLK - Kelani",
+   "categoryId": "C6",
+   "category": "Trading Items",
+   "price": 119.99,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P031",
+   "sku": "2LHB22KLZZ",
+   "name": "Lamp Holder",
+   "categoryId": "C6",
+   "category": "Trading Items",
+   "price": 149.62,
+   "stock": "in",
+   "imageUrl": ""
+  },
+  {
+   "id": "P032",
+   "sku": "25MBM03110",
+   "name": "KCL Mounting Box Modular",
+   "categoryId": "C6",
+   "category": "Trading Items",
+   "price": 98,
+   "stock": "in",
+   "imageUrl": ""
+  }
+ ],
+ "at": "sample"
+}
