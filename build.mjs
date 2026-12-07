@@ -64,6 +64,7 @@ function page({ path, title, desc, body, d, jsonld = [], active = '' }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
+<meta name="google-site-verification" content="xW4eeB0aVphU_qnKywztgFVs8sHVmkTj_-shqlO_Ggo">
 <meta name="theme-color" content="#283897">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="en_LK">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
