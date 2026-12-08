@@ -6,14 +6,17 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } fr
 import { join, dirname } from 'node:path';
 
 const SITE = (process.env.SITE_URL || 'https://venukamahanama.github.io').replace(/\/$/, '');
-const API = process.env.CATALOG_URL || 'https://script.google.com/macros/s/AKfycbwC4fMhc-NTsI6RN4nNZpEHgED7RSMS9PoVIOwwyxG3Tw5Ehuszp05HoTsjqicKsfc5MA/exec';
+// The POS answers from whichever database is live: Google Sheets or Supabase. A server that is not live answers 'MOVED'.
+const APIS = { google: 'https://script.google.com/macros/s/AKfycbwC4fMhc-NTsI6RN4nNZpEHgED7RSMS9PoVIOwwyxG3Tw5Ehuszp05HoTsjqicKsfc5MA/exec', supabase: 'https://ntgzyrotctfcotaevtac.supabase.co/functions/v1/pos' };
+let API = process.env.CATALOG_URL || APIS.supabase;
 const OUT = 'out';
 
 async function load() {
   if (process.env.SAMPLE) return JSON.parse(readFileSync('data/catalog.sample.json', 'utf8'));
   try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'getPublicCatalog', payload: {} }), redirect: 'follow' });
-    const j = await r.json();
+    const ask = u => fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'getPublicCatalog', payload: {} }), redirect: 'follow' }).then(r => r.json());
+    let j = await ask(API);
+    if (j && j.error === 'MOVED' && j.data && APIS[j.data.to]) { API = APIS[j.data.to]; j = await ask(API); }
     if (!j.success || !j.data || !Array.isArray(j.data.products)) throw new Error(j.error || 'bad answer');
     writeFileSync('data/catalog.json', JSON.stringify(j.data)); // kept for the next build if the POS cannot be reached
     console.log('Live catalogue:', j.data.products.length, 'products');
@@ -87,7 +90,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <div><h2>Visit or call</h2><p>${ic('pin')} ${esc(b.address)}</p><p>${ic('phone')} ${b.phone.split('/').map(x => `<a href="tel:${digits(x)}">${esc(x.trim())}</a>`).join(' · ')}</p>${b.email ? `<p>${ic('mail')} <a href="mailto:${esc(b.email)}">${esc(b.email)}</a></p>` : ''}</div>
 <div><h2>Pages</h2><p><a href="/products/">All products</a></p><p><a href="/order/">Your order</a></p><p><a href="/about/">About & contact</a></p>${wa(b) ? `<p><a href="${wa(b)}" rel="noopener" target="_blank">WhatsApp us</a></p>` : ''}</div>
 </div><div class="wrap fine">© ${new Date().getFullYear()} ${name}. Prices in Sri Lankan rupees; we confirm the final price and stock when we call you.</div></footer>
-<script>window.CV=${JSON.stringify({ api: API, wa: wa(b), p: Object.fromEntries(d.products.map(p => [p.id, { n: nice(p.name), s: p.sku, pr: p.price, st: p.stock }])) }).replace(/</g, '\\u003c')}</script>
+<script>window.CV=${JSON.stringify({ api: API, apis: APIS, wa: wa(b), p: Object.fromEntries(d.products.map(p => [p.id, { n: nice(p.name), s: p.sku, pr: p.price, st: p.stock }])) }).replace(/</g, '\\u003c')}</script>
 <script src="/assets/site.js?v=${VER}" defer></script>
 </body>
 </html>

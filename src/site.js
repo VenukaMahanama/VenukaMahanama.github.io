@@ -15,6 +15,14 @@
     if (!el) return; el.textContent = n; el.hidden = !n;
     if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   }
+  // Talk to whichever POS database is live; a server that is not live answers 'MOVED' and names the other one.
+  try { const u = localStorage.getItem('cv_api'); if (u && CV.apis && Object.values(CV.apis).indexOf(u) > -1) CV.api = u; } catch (e) {}
+  function call(action, payload, again) {
+    return fetch(CV.api, { method: 'POST', body: JSON.stringify({ action: action, payload: payload }) }).then(r => r.json()).then(j => {
+      if (j && j.error === 'MOVED' && j.data && CV.apis && CV.apis[j.data.to] && !again) { CV.api = CV.apis[j.data.to]; try { localStorage.setItem('cv_api', CV.api); } catch (e) {} return call(action, payload, true); }
+      return j;
+    });
+  }
   const STOCK = { in: ['in', 'In stock'], low: ['low', 'Few left'], out: ['out', 'Out of stock'] };
 
   // ---- 1. live prices and stock ----
@@ -30,8 +38,7 @@
   }
   function live() {
     if (!CV.api) return;
-    fetch(CV.api, { method: 'POST', body: JSON.stringify({ action: 'getPublicCatalog', payload: {} }) })
-      .then(r => r.json()).then(j => {
+    call('getPublicCatalog', {}).then(j => {
         if (!j || !j.success) return;
         const np = {}; j.data.products.forEach(x => { np[x.id] = { n: (CV.p[x.id] && CV.p[x.id].n) || x.name, s: x.sku, pr: x.price, st: x.stock }; });
         CV.p = np; paint();
@@ -96,7 +103,7 @@
       e.preventDefault(); const d = form(); if (!check(d)) return;
       const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…';
       d.items = lines().filter(l => l.p).map(l => ({ id: l.id, qty: l.qty }));
-      fetch(CV.api, { method: 'POST', body: JSON.stringify({ action: 'publicOrder', payload: d }) }).then(r => r.json()).then(j => {
+      call('publicOrder', d).then(j => {
         if (!j.success) throw new Error(j.error || 'Could not send the order.');
         set({});
         $('.ogrid').hidden = true; const done = $('#done'); done.hidden = false;
